@@ -1,5 +1,5 @@
 ---
-description: Set up inkhook once: create the ~/.inkhook folder, your voice file and your past-post samples
+description: "Set up inkhook once: create the ~/.inkhook folder, your voice file and your past-post samples"
 ---
 
 Set up inkhook for this user.

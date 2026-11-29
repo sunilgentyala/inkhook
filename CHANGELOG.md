@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2
+
+- Fixed invalid YAML in the two slash command descriptions (now quoted).
+- bylint reports "too short to score" under 15 words instead of a misleading 100.
+- Clear errors for missing files and folders in bylint, ink-fold and ink-loop.
+- bylint guard merges overlapping matches for one injection.
+- Site description now says sixteen skills.
+- CI: least-privilege token, actions pinned to commit SHAs, no persisted credentials.
+- Added SECURITY.md.
+
 ## 0.2.1
 
 - README redesign: banner, badges, collapsible install per agent, weekly-loop diagram, skills grouped by job.

@@ -1,5 +1,5 @@
 ---
-description: Run the weekly inkhook loop: read last week's numbers, plan this week, draft the first post
+description: "Run the weekly inkhook loop: read last week's numbers, plan this week, draft the first post"
 ---
 
 Run the weekly inkhook loop for this user.

@@ -21,7 +21,7 @@ for pat in (r"<title>.*?</title>", r"<meta [^>]*>", r"<link [^>]*>", r"<style>.*
 html = (
     "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
-    "<meta name=\"description\" content=\"Seven free agent skills for LinkedIn, X, Threads and newsletters, with a voice editor that scores drafts against your own posts.\">\n"
+    "<meta name=\"description\" content=\"Sixteen free agent skills for LinkedIn, X, Threads and newsletters, with a voice editor that scores drafts against your own posts.\">\n"
     + "\n".join(head_parts) + "\n</head>\n<body>\n" + src.strip() + "\n</body>\n</html>\n"
 )
 os.makedirs(os.path.join(root, "docs"), exist_ok=True)

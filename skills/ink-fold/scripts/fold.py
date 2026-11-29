@@ -24,6 +24,8 @@ def preview(text, platform, limits):
     chars = len(body)
     lines = body.split("\n")
     report = {"platform": platform, "chars": chars, "hard_limit": hard, "warnings": []}
+    if not body.strip():
+        report["warnings"].append("The draft is empty.")
     if chars > hard:
         report["warnings"].append("Over the hard limit by %d characters." % (chars - hard))
     if fold:
@@ -62,8 +64,13 @@ def main(argv=None):
     if a.platform not in limits:
         print("Unknown platform. Choose from: " + ", ".join(sorted(limits)), file=sys.stderr)
         return 2
-    with open(a.file, encoding="utf-8") as f:
-        rep = preview(f.read(), a.platform, limits)
+    try:
+        with open(a.file, encoding="utf-8") as f:
+            draft = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print("fold: cannot read %s: %s" % (a.file, getattr(e, "strerror", None) or e), file=sys.stderr)
+        return 2
+    rep = preview(draft, a.platform, limits)
     if a.json:
         print(json.dumps(rep, indent=2))
     else:

@@ -1,6 +1,6 @@
 {
   "name": "inkhook",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Sixteen skills for writing, replying, planning and reviewing on LinkedIn, X, Threads and newsletters, with a voice-aware editor called bylint.",
   "author": { "name": "Sunil Gentyala", "url": "https://github.com/sunilgentyala" },
   "homepage": "https://github.com/sunilgentyala/inkhook",

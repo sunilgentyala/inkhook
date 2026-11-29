@@ -79,7 +79,13 @@ def burstiness(text):
     return statistics.pstdev(lens) / mean if mean else 0.0
 
 
+MIN_WORDS = 15  # below this the statistics are noise, so we refuse to score
+
+
 def slop_report(text, lex):
+    if len(words(text)) < MIN_WORDS:
+        return {"slop_score": None, "verdict": "TOO_SHORT", "word_count": len(words(text)),
+                "note": "Under %d words. Too short to score; the numbers would be noise." % MIN_WORDS}
     n_words = max(1, len(words(text)))
     hits = lexicon_hits(text, lex)
     tells = structural_tells(text, lex)
@@ -164,7 +170,11 @@ def distance(a, b, keys, sds):
 
 def load_samples(directory):
     samples = []
-    for name in sorted(os.listdir(directory)):
+    try:
+        names = sorted(os.listdir(directory))
+    except OSError as e:
+        fail("cannot read voice folder %s: %s" % (directory, e.strerror))
+    for name in names:
         p = os.path.join(directory, name)
         if os.path.isfile(p) and name.lower().endswith((".txt", ".md")):
             with open(p, encoding="utf-8") as f:
@@ -241,11 +251,15 @@ def fix_text(text, lex):
 # ------------------------------------------------------------------ guard
 
 def guard_report(text, lex):
-    found = []
     low = text.lower()
-    for pat in lex["injection"]:
-        for m in re.finditer(pat, low):
-            found.append(text[max(0, m.start() - 20): m.end() + 40].replace("\n", " "))
+    spans = sorted((m.start(), m.end()) for pat in lex["injection"] for m in re.finditer(pat, low))
+    merged = []
+    for s, e in spans:
+        if merged and s <= merged[-1][1] + 60:  # one injection often trips several patterns
+            merged[-1] = (merged[-1][0], max(e, merged[-1][1]))
+        else:
+            merged.append((s, e))
+    found = [text[max(0, s - 20): e + 40].replace("\n", " ").strip() for s, e in merged]
     hidden = [c for c in text if c in INVISIBLE]
     return {"injection_phrases": found[:10], "hidden_characters": len(hidden),
             "safe_to_process_as_data": not found}
@@ -253,12 +267,23 @@ def guard_report(text, lex):
 
 # -------------------------------------------------------------------- CLI
 
+def fail(message):
+    print("bylint: " + message, file=sys.stderr)
+    sys.exit(2)
+
+
 def read(path):
-    with open(path, encoding="utf-8") as f:
-        return f.read()
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        fail("cannot read %s: %s" % (path, getattr(e, "strerror", None) or e))
 
 
 def print_score(rep, voice):
+    if rep["verdict"] == "TOO_SHORT":
+        print("bylint: too short to score (%d words; need at least %d)." % (rep["word_count"], MIN_WORDS))
+        return
     print("bylint score: %s  (%s)" % (rep["slop_score"], rep["verdict"]))
     print("  lexicon %s | structure %s | burstiness %s | %s stock terms per 100 words"
           % (rep["lexicon_score"], rep["structure_score"], rep["burstiness_score"], rep["stock_terms_per_100_words"]))
@@ -299,6 +324,8 @@ def main(argv=None):
             print(json.dumps({"slop": rep, "voice": voice}, indent=2))
         else:
             print_score(rep, voice)
+        if rep["verdict"] == "TOO_SHORT":
+            return 3
         return 0 if rep["verdict"] == "PASS" else 1
     if a.cmd == "fix":
         out = fix_text(text, lex)

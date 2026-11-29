@@ -70,7 +70,11 @@ def parse_date(v):
 
 
 def load(path):
-    with open(path, newline="", encoding="utf-8-sig") as f:
+    try:
+        f = open(path, newline="", encoding="utf-8-sig")
+    except OSError as e:
+        raise SystemExit("analyze: cannot read %s: %s" % (path, e.strerror))
+    with f:
         reader = csv.DictReader(f)
         mapping = map_columns(reader.fieldnames or [])
         if "impressions" not in mapping:

@@ -175,7 +175,7 @@ commands/         /inkhook:setup and /inkhook:week for Claude Code
 .claude-plugin/   plugin and marketplace manifests
 scripts/          package.py builds claude.ai skill zips
 examples/         a made-up author, a before draft and an after draft
-tests/            20 tests, stdlib unittest
+tests/            25 tests, stdlib unittest
 docs/             the website (built from site-src/)
 ```
 

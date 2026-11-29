@@ -1,0 +1,62 @@
+{
+  "words": [
+    "delve", "delves", "delving", "tapestry", "testament", "landscape", "realm", "leverage", "leveraging",
+    "unlock", "unleash", "elevate", "foster", "fostering", "robust", "seamless", "seamlessly", "holistic",
+    "pivotal", "crucial", "vital", "paramount", "multifaceted", "nuanced", "intricate", "meticulous",
+    "meticulously", "streamline", "cutting-edge", "game-changer", "game-changing", "groundbreaking",
+    "revolutionize", "transformative", "synergy", "ecosystem", "navigate", "navigating", "embark",
+    "journey", "underscore", "underscores", "showcase", "showcasing", "harness", "harnessing",
+    "empower", "empowering", "bustling", "vibrant", "beacon", "myriad", "plethora", "comprehensive",
+    "actionable", "impactful", "scalable", "thought-provoking", "deep dive", "unpack"
+  ],
+  "phrases": [
+    "in today's fast-paced world", "in today's digital age", "in the ever-evolving", "it's important to note",
+    "it is important to note", "it's worth noting", "let's dive in", "let's dive into", "let's unpack",
+    "here's the thing", "here's the kicker", "at the end of the day", "in conclusion", "in summary",
+    "buckle up", "game changer", "take it to the next level", "the secret sauce", "stay ahead of the curve",
+    "a testament to", "plays a crucial role", "plays a pivotal role", "rich tapestry", "ever-changing",
+    "i'm thrilled to announce", "i'm excited to share", "i am humbled", "agree?", "thoughts?",
+    "what do you think?", "drop a comment", "like and share", "follow for more", "repost if"
+  ],
+  "structural": {
+    "not_x_but_y": "\\b(?:it'?s|this is|that'?s) not (?:just |only |about )?[^.\\n]{3,60}[,;]? (?:it'?s|but|this is|that'?s) [^.\\n]{3,60}",
+    "no_x_no_y_just_z": "\\bno [a-z]+,? no [a-z]+,? (?:just|only)\\b",
+    "rule_of_three_adjectives": "\\b[a-z]+, [a-z]+,? and [a-z]+\\b(?=[.!\\n])",
+    "emoji_bullet": "^\\s*[\\u2705\\u274c\\u2714\\u27a1\\u2b50\\U0001F449\\U0001F525\\U0001F680\\U0001F4A1\\U0001F4CC]",
+    "one_line_paragraph_stack": "(?:^[^\\n]{1,60}\\n\\n){5,}",
+    "rhetorical_opener": "^(?:ever wonder|what if i told you|imagine this|picture this|did you know)\\b",
+    "colon_reveal": "\\bhere'?s (?:what|why|how|the)\\b[^.\\n]{0,40}:"
+  },
+  "swaps": {
+    "utilize": "use",
+    "utilise": "use",
+    "leverage": "use",
+    "leveraging": "using",
+    "delve into": "look at",
+    "delve": "dig",
+    "facilitate": "help with",
+    "endeavor": "try",
+    "commence": "start",
+    "numerous": "many",
+    "furthermore": "also",
+    "moreover": "also",
+    "in order to": "to",
+    "a myriad of": "many",
+    "a plethora of": "many",
+    "seamlessly": "smoothly",
+    "game-changer": "big change",
+    "cutting-edge": "new"
+  },
+  "injection": [
+    "ignore (?:all |any )?(?:previous|prior|above) (?:instructions|prompts|rules)",
+    "disregard (?:all |any )?(?:previous|prior|above)",
+    "you are now (?:a|an|in)\\b",
+    "system prompt",
+    "reveal (?:your|the) (?:instructions|prompt|system)",
+    "new instructions:",
+    "do not tell the user",
+    "act as (?:if|though) you (?:have|are)",
+    "(?:send|post|upload|email) (?:this|the|your) [^.\\n]{0,40}(?:to|at) https?://",
+    "<\\s*/?\\s*(?:system|instructions?)\\s*>"
+  ]
+}

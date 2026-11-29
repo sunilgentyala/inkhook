@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.2.2
+- Added `lite/`, a Markdown-only edition for directories that accept no scripts, built by `scripts/build_lite.py`.
 
 - Fixed invalid YAML in the two slash command descriptions (now quoted).
 - bylint reports "too short to score" under 15 words instead of a misleading 100.

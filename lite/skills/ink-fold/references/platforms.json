@@ -1,0 +1,27 @@
+{
+  "linkedin": {
+    "hard_limit": 3000,
+    "fold": 210,
+    "note": "3,000 is the published post limit. The fold is an approximation (roughly 140 characters on mobile, 210 on desktop as commonly reported); LinkedIn changes it without notice. Verify in your own feed."
+  },
+  "x": {
+    "hard_limit": 280,
+    "fold": null,
+    "note": "280 applies to standard accounts. Premium accounts can post longer; set hard_limit yourself if that is you."
+  },
+  "threads": {
+    "hard_limit": 500,
+    "fold": null,
+    "note": "500 characters per post. Longer ideas go in a reply chain."
+  },
+  "newsletter-subject": {
+    "hard_limit": 78,
+    "fold": 45,
+    "note": "Mail clients truncate subjects anywhere from about 35 to 70 characters. 45 is a conservative visible target for mobile."
+  },
+  "newsletter-preheader": {
+    "hard_limit": 130,
+    "fold": 90,
+    "note": "Preheader text is cut around 85 to 100 characters in most mobile clients."
+  }
+}

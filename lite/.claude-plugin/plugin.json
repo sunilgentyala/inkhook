@@ -1,0 +1,25 @@
+{
+  "name": "inkhook",
+  "version": "0.2.2",
+  "description": "Sixteen skills for writing, replying, planning and reviewing on LinkedIn, X, Threads and newsletters, in your own voice. Drafts only: it never posts, sends or schedules anything.",
+  "author": {
+    "name": "Sunil Gentyala",
+    "url": "https://github.com/sunilgentyala"
+  },
+  "homepage": "https://sunilgentyala.com/inkhook/",
+  "repository": "https://github.com/sunilgentyala/inkhook",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "linkedin",
+    "x",
+    "threads",
+    "newsletter",
+    "writing",
+    "humanizer",
+    "personal-branding"
+  ],
+  "skills": "./skills",
+  "commands": "./commands",
+  "icon": "./.claude-plugin/icon.png"
+}

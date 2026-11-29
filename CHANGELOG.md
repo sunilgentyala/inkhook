@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- README redesign: banner, badges, collapsible install per agent, weekly-loop diagram, skills grouped by job.
+- Rebuilt claude.ai skill zips.
+
 ## 0.2.0
 
 - Claude Code plugin polish: author and repository metadata, `/inkhook:setup` and `/inkhook:week` commands, passes `claude plugin validate`.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">inkhook</title>
+  <desc id="d">Hooks that sound like you, on every feed. A post preview with a see more cut line.</desc>
+  <rect width="1200" height="300" fill="#0E1A2B"/>
+  <rect x="0" y="0" width="1200" height="300" fill="none" stroke="#22314A" stroke-width="2"/>
+  <text x="64" y="128" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#E8EEF8" letter-spacing="-2">ink<tspan fill="#8EA2FF">hook</tspan></text>
+  <text x="66" y="182" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="30" fill="#9AA8BF">Hooks that sound like you, on every feed.</text>
+  <text x="66" y="232" font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="20" fill="#7F8DA6">16 skills  |  LinkedIn, X, Threads, newsletters  |  MIT</text>
+  <g transform="translate(700 56)">
+    <rect width="440" height="188" rx="14" fill="#111B2C" stroke="#22314A" stroke-width="2"/>
+    <circle cx="36" cy="38" r="16" fill="#8EA2FF"/>
+    <rect x="64" y="26" width="120" height="10" rx="5" fill="#E8EEF8" opacity=".85"/>
+    <rect x="64" y="44" width="80" height="8" rx="4" fill="#9AA8BF" opacity=".6"/>
+    <rect x="24" y="78" width="392" height="10" rx="5" fill="#E8EEF8" opacity=".9"/>
+    <rect x="24" y="100" width="300" height="10" rx="5" fill="#E8EEF8" opacity=".9"/>
+    <rect x="334" y="100" width="82" height="10" rx="5" fill="#FFE35E"/>
+    <line x1="24" y1="128" x2="416" y2="128" stroke="#8EA2FF" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="24" y="150" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="16" font-weight="600" fill="#8EA2FF">...see more</text>
+    <rect x="24" y="162" width="360" height="8" rx="4" fill="#9AA8BF" opacity=".35"/>
+  </g>
+</svg>

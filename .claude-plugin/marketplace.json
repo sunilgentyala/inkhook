@@ -1,5 +1,6 @@
 {
   "name": "inkhook",
+  "description": "Agent skills for writing, replying and reviewing on LinkedIn, X, Threads and newsletters.",
   "owner": { "name": "Sunil Gentyala", "url": "https://github.com/sunilgentyala" },
   "plugins": [
     {

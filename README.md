@@ -8,14 +8,30 @@ MIT. No signup. No API key. No posting on your behalf. Works with Claude Code, C
 
 ## Install
 
+### Claude Code (plugin)
+
 ```
-/plugin marketplace add sunilgentyala/inkhook
-/plugin install inkhook
+/plugin install inkhook --marketplace sunilgentyala/inkhook
+/inkhook:setup
 ```
 
-Or any agent: `git clone` this repo and run `./install.sh claude` (or `codex`, `opencode`, `all`). Details in [AGENTS.md](AGENTS.md).
+`/inkhook:setup` creates `~/.inkhook/`, saves your past posts and builds your voice file. After that, `/inkhook:week` runs the weekly loop: read last week's numbers, plan, draft the first post.
 
-Then put 4 or more of your real past posts in `~/.inkhook/voice/` and fill in `~/.inkhook/voice.md`. That one step is what makes the output sound like you.
+### claude.ai
+
+claude.ai takes one skill per zip. Build them and upload each under Settings, Capabilities, Skills:
+
+```
+python scripts/package.py      # writes dist/<skill>.zip for all 16 skills
+```
+
+Start with `ink-post.zip`, `bylint.zip` and `ink-fold.zip`. claude.ai has no persistent home folder, so paste your past posts into the chat or keep them in a Project's files. The skills say so and never pretend something was saved when it was not. Skills that run the Python scripts need code execution turned on.
+
+### Codex, Gemini CLI, OpenCode, anything else
+
+`git clone` this repo and run `./install.sh codex` (or `claude`, `opencode`, `all`). Details in [AGENTS.md](AGENTS.md).
+
+Whichever you use, put 4 or more of your real past posts in your voice folder (`~/.inkhook/voice/` or the Project). That one step is what makes the output sound like you.
 
 ## The sixteen skills
 

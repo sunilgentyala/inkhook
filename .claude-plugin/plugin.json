@@ -1,8 +1,12 @@
 {
   "name": "inkhook",
-  "version": "0.1.0",
-  "description": "Hook-first posts, replies, weekly plan and an honest voice editor for LinkedIn, X, Threads and newsletters.",
+  "version": "0.2.0",
+  "description": "Sixteen skills for writing, replying, planning and reviewing on LinkedIn, X, Threads and newsletters, with a voice-aware editor called bylint.",
+  "author": { "name": "Sunil Gentyala", "url": "https://github.com/sunilgentyala" },
+  "homepage": "https://github.com/sunilgentyala/inkhook",
+  "repository": "https://github.com/sunilgentyala/inkhook",
   "license": "MIT",
   "keywords": ["social-media", "linkedin", "x", "threads", "newsletter", "writing", "humanizer", "personal-branding"],
-  "skills": "./skills"
+  "skills": "./skills",
+  "commands": "./commands"
 }

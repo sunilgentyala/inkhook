@@ -35,3 +35,7 @@ Follow up on anything with a number, a name, or an emotion. Those are the posts.
 ## Ethics
 
 Ghostwriting is fine when the named author reviews and agrees with the post. Do not fabricate quotes, stories, credentials or results, and do not write as a real person who has not seen it.
+
+## Where your files live
+
+State is kept in `~/.inkhook/`. On claude.ai there is no persistent home folder, so ask the user to paste their voice samples into the chat or keep them in a Project's files, and offer the updated queue, plan or insights as text to paste back into the Project. Never pretend a file was saved when it was not.

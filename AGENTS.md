@@ -14,7 +14,8 @@ inkhook is plain Markdown skills plus three stdlib Python scripts. Any agent tha
 
 | Agent | Command |
 |---|---|
-| Claude Code (plugin) | `/plugin marketplace add sunilgentyala/inkhook` then `/plugin install inkhook` |
+| Claude Code (plugin) | `/plugin install inkhook --marketplace sunilgentyala/inkhook`, then `/inkhook:setup` |
+| claude.ai | `python scripts/package.py`, then upload each `dist/<skill>.zip` under Settings, Capabilities, Skills |
 | Claude Code (manual) | `cp -r skills/* ~/.claude/skills/` |
 | Codex | `mkdir -p ~/.codex/skills && cp -r skills/* ~/.codex/skills/` |
 | Gemini CLI | copy `skills/` into your project and add `@skills/ink-post/SKILL.md` to GEMINI.md as needed |

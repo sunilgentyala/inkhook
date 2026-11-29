@@ -176,5 +176,34 @@ class RepoShapeTests(unittest.TestCase):
                     self.assertNotIn("—", t, os.path.join(dirpath, fn))
 
 
+class PackagingTests(unittest.TestCase):
+    def test_zips_have_skill_md_at_folder_root(self):
+        import zipfile
+        pkg = load("scripts/package.py", "package")
+        with tempfile.TemporaryDirectory() as d:
+            pkg.main(["--out", d])
+            names = sorted(n for n in os.listdir(os.path.join(ROOT, "skills"))
+                           if os.path.isfile(os.path.join(ROOT, "skills", n, "SKILL.md")))
+            for n in names:
+                with zipfile.ZipFile(os.path.join(d, n + ".zip")) as z:
+                    self.assertIn(n + "/SKILL.md", z.namelist())
+                    self.assertTrue(all(x.startswith(n + "/") for x in z.namelist()))
+            self.assertTrue(os.path.isfile(os.path.join(d, "inkhook-all.zip")))
+
+    def test_plugin_manifest(self):
+        with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+            m = json.load(fh)
+        self.assertEqual(m["name"], "inkhook")
+        for f in ("setup.md", "week.md"):
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, "commands", f)))
+
+    def test_skills_do_not_assume_checkout_paths(self):
+        for n in os.listdir(os.path.join(ROOT, "skills")):
+            with open(os.path.join(ROOT, "skills", n, "SKILL.md"), encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith(("python ", "   python ")):
+                        self.assertNotIn("python skills/", line, n)
+
+
 if __name__ == "__main__":
     unittest.main()

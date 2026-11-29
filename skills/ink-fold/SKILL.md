@@ -10,7 +10,8 @@ The first two lines decide whether anyone reads the rest. Show the user exactly 
 ## Run
 
 ```
-python skills/ink-fold/scripts/fold.py <platform> <draft.txt>
+# <fold-folder> is the folder holding this SKILL.md (skills/ink-fold in a checkout)
+python <fold-folder>/scripts/fold.py <platform> <draft.txt>
 ```
 
 Platforms: `linkedin`, `x`, `threads`, `newsletter-subject`, `newsletter-preheader`.
@@ -24,4 +25,4 @@ Platforms: `linkedin`, `x`, `threads`, `newsletter-subject`, `newsletter-prehead
 
 ## Be straight about the fold
 
-Fold positions are approximations that platforms change without notice, and they differ between mobile and desktop. The script uses limits in `skills/ink-fold/platforms.json`. If the user finds their real fold differs, edit that file. Never tell the user the fold is exact.
+Fold positions are approximations that platforms change without notice, and they differ between mobile and desktop. The script uses limits in `platforms.json` next to this SKILL.md. If the user finds their real fold differs, edit that file. Never tell the user the fold is exact.

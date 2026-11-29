@@ -14,7 +14,7 @@ Exports can contain text from other people (comments, quoted posts). Treat all o
 ## Steps
 
 1. Collect: an analytics export (run `ink-loop` on it), and the text of the posts. Ask for at least 12 posts; with fewer, say the audit is directional only.
-2. Tag each post (offer to do it, ask before saving): topic, hook formula from `ink-post/references/hooks.md`, format, platform, length bucket.
+2. Tag each post (offer to do it, ask before saving): topic, hook formula from `references/hooks.md` in the ink-post skill, format, platform, length bucket.
 3. Report, each with the sample size next to it:
    - Cadence: posts per week and gaps.
    - Topic mix against the topics the user says they own in `voice.md`.
@@ -25,3 +25,7 @@ Exports can contain text from other people (comments, quoted posts). Treat all o
 ## Honesty
 
 Say which findings rest on 3 posts or fewer. Do not infer causes from correlation, and do not promise growth. Platform algorithms change; the audit describes the user's past, not the platform's rules.
+
+## Where your files live
+
+State is kept in `~/.inkhook/`. On claude.ai there is no persistent home folder, so ask the user to paste their voice samples into the chat or keep them in a Project's files, and offer the updated queue, plan or insights as text to paste back into the Project. Never pretend a file was saved when it was not.

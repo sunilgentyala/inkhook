@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Claude Code plugin polish: author and repository metadata, `/inkhook:setup` and `/inkhook:week` commands, passes `claude plugin validate`.
+- claude.ai: `scripts/package.py` builds one uploadable zip per skill; skills no longer assume a repo checkout path or a persistent home folder.
+
 ## 0.1.0
 
 - Sixteen skills: ink-post, ink-thread, ink-newsletter, ink-comment, ink-reply, ink-dm, ink-carousel, ink-repurpose, ink-plan, ink-interview, ink-profile, ink-audit, ink-evidence, ink-loop, ink-fold, bylint.

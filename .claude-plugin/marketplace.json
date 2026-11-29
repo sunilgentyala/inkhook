@@ -1,12 +1,12 @@
 {
   "name": "inkhook",
-  "owner": { "name": "inkhook contributors" },
+  "owner": { "name": "Sunil Gentyala", "url": "https://github.com/sunilgentyala" },
   "plugins": [
     {
       "name": "inkhook",
       "source": "./",
       "description": "Sixteen skills for writing, replying, planning, reviewing and learning on LinkedIn, X, Threads and newsletters, with a voice-aware humanizer.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "productivity"
     }
   ]

@@ -14,7 +14,7 @@ except OSError:
     f = ImageFont.load_default()
 d.text((S / 2, S / 2 - 20), "ih", font=f, fill=(255, 255, 255), anchor="mm")
 d.arc((600, 610, 820, 830), 20, 200, fill=(250, 204, 21), width=34)
-out = os.path.join(ROOT, "lite", ".claude-plugin", "icon.png")
+out = os.path.join(ROOT, "docs", "assets", "icon.png")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 im.save(out)
 print(out, im.size)

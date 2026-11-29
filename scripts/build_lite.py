@@ -171,6 +171,7 @@ def main():
     m["homepage"] = "https://sunilgentyala.com/inkhook/"
     m["icon"] = "./.claude-plugin/icon.png"
     write(os.path.join(OUT, ".claude-plugin", "plugin.json"), json.dumps(m, indent=2) + "\n")
+    shutil.copy(os.path.join(ROOT, "docs", "assets", "icon.png"), os.path.join(OUT, ".claude-plugin", "icon.png"))
     shutil.copy(os.path.join(ROOT, "LICENSE"), os.path.join(OUT, "LICENSE"))
     write(os.path.join(OUT, "README.md"), README)
 

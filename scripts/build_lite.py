@@ -171,11 +171,13 @@ def main():
     m["homepage"] = "https://sunilgentyala.com/inkhook/"
     m["icon"] = "./.claude-plugin/icon.png"
     m["displayName"] = "inkhook"
+    m["privacyPolicyUrl"] = "https://github.com/sunilgentyala/inkhook/blob/main/PRIVACY.md"
     m["supportUrl"] = "https://github.com/sunilgentyala/inkhook/issues"
     m["documentationUrl"] = "https://github.com/sunilgentyala/inkhook#readme"
     write(os.path.join(OUT, ".claude-plugin", "plugin.json"), json.dumps(m, indent=2) + "\n")
     shutil.copy(os.path.join(ROOT, "docs", "assets", "icon.png"), os.path.join(OUT, ".claude-plugin", "icon.png"))
     shutil.copy(os.path.join(ROOT, "LICENSE"), os.path.join(OUT, "LICENSE"))
+    shutil.copy(os.path.join(ROOT, "PRIVACY.md"), os.path.join(OUT, "PRIVACY.md"))
     write(os.path.join(OUT, "README.md"), README)
 
 

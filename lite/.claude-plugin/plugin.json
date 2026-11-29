@@ -23,6 +23,7 @@
   "commands": "./commands",
   "icon": "./.claude-plugin/icon.png",
   "displayName": "inkhook",
+  "privacyPolicyUrl": "https://github.com/sunilgentyala/inkhook/blob/main/PRIVACY.md",
   "supportUrl": "https://github.com/sunilgentyala/inkhook/issues",
   "documentationUrl": "https://github.com/sunilgentyala/inkhook#readme"
 }

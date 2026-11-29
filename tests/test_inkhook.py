@@ -237,5 +237,25 @@ class RegressionTests(unittest.TestCase):
             self.assertIn("Sixteen" if n == 16 else str(n), fh.read())
 
 
+class LiteTests(unittest.TestCase):
+    def test_lite_has_no_scripts_and_is_current(self):
+        for d, _, files in os.walk(os.path.join(ROOT, "lite")):
+            for f in files:
+                self.assertFalse(f.endswith((".py", ".sh", ".svg")), f)
+        build = load("scripts/build_lite.py", "build_lite")
+        with open(os.path.join(ROOT, "lite", "skills", "ink-post", "SKILL.md"), encoding="utf-8") as fh:
+            lite_post = fh.read().replace("\r\n", "\n")
+        with open(os.path.join(ROOT, "skills", "ink-post", "SKILL.md"), encoding="utf-8") as fh:
+            full_post = fh.read().replace("\r\n", "\n")
+        expected = full_post.replace("When in doubt run `python <bylint-folder>/scripts/bylint.py guard <file>`.",
+                                     "When in doubt, use the bylint skill to check it.")
+        self.assertEqual(lite_post, expected, "lite/ is stale: run python scripts/build_lite.py")
+        self.assertTrue(hasattr(build, "main"))
+
+    def test_privacy_policy_is_linked(self):
+        with open(os.path.join(ROOT, "lite", ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+            self.assertIn("PRIVACY.md", json.load(fh)["privacyPolicyUrl"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,1 @@
+I broke prod again today. Rolled back in four minutes, wrote it up, and moved on. The part I'm proud of is that nobody had to ask me what happened, because the write-up was already in the channel. I'd rather be boring and honest than clever and late. If you run a team, make the post-mortem easy to write.

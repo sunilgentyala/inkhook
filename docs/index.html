@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Seven free agent skills for LinkedIn, X, Threads and newsletters, with a voice editor that scores drafts against your own posts.">
+<title>inkhook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column, a live "see more" cut line as the hero, terminal block as proof, plain tables for the rest. */
+:root {
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --fg: #0E1A2B;
+  --muted: #566378;
+  --line: #DCE3EC;
+  --accent: #2438E8;
+  --accent-ink: #FFFFFF;
+  --mark: #FFE35E;
+  --mark-fg: #0E1A2B;
+  --code-bg: #0E1A2B;
+  --code-fg: #DDE6F5;
+  --code-dim: #7F8DA6;
+  --good: #137A4B;
+  --warn: #A25B00;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A111D; --surface: #111B2C; --fg: #E8EEF8; --muted: #9AA8BF; --line: #22314A;
+    --accent: #8EA2FF; --accent-ink: #0A111D; --mark: #5A4C00; --mark-fg: #FFF1A8;
+    --code-bg: #060B14; --code-fg: #DDE6F5; --code-dim: #7F8DA6; --good: #4CD08F; --warn: #F0A94A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A111D; --surface: #111B2C; --fg: #E8EEF8; --muted: #9AA8BF; --line: #22314A;
+  --accent: #8EA2FF; --accent-ink: #0A111D; --mark: #5A4C00; --mark-fg: #FFF1A8;
+  --code-bg: #060B14; --code-fg: #DDE6F5; --code-dim: #7F8DA6; --good: #4CD08F; --warn: #F0A94A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+nav.links { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover, nav.links a:focus-visible { color: var(--fg); text-decoration: underline; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 56px 0 72px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+h1 em { font-style: normal; background: var(--mark); color: var(--mark-fg); padding: 0 .12em; border-radius: 3px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+.install { display: flex; align-items: center; gap: 8px; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 10px 10px 10px 16px; font-family: var(--font-mono); font-size: 13.5px; max-width: 520px; }
+.install code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; }
+.btn { font: 600 13px var(--font-body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+.btn:active { transform: translateY(1px); }
+.fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.post-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 15px var(--font-display); flex: none; }
+.post-head b { display: block; font-size: 14px; line-height: 1.2; }
+.post-head small { color: var(--muted); font-size: 12px; }
+.post-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.55; min-height: 190px; }
+.post-body .shown { background: transparent; }
+.post-body .cut { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.post-body .hidden { color: var(--muted); opacity: .55; }
+.fold-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.fold-tools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.fold-tools .count { margin-left: auto; font-family: var(--font-mono); }
+textarea { width: 100%; margin-top: 12px; min-height: 96px; resize: vertical; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: 14px/1.5 var(--font-body); }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+
+.skills { width: 100%; border-collapse: collapse; }
+.skills th, .skills td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.skills th { font: 500 13px var(--font-mono); color: var(--accent); white-space: nowrap; width: 150px; }
+.skills td { color: var(--fg); }
+.table-scroll { overflow-x: auto; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.term { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 18px 20px; font: 13px/1.65 var(--font-mono); overflow-x: auto; }
+.term .p { color: var(--code-dim); }
+.term .bad { color: #FF8A7A; }
+.term .ok { color: #6EE7A8; }
+.term pre { margin: 0; white-space: pre; }
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.points li { padding-left: 20px; position: relative; }
+.points li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 2px; background: var(--accent); }
+.points b { font-weight: 600; }
+
+.limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; }
+.limits p { margin: 0; color: var(--muted); }
+.limits strong { color: var(--fg); }
+
+.agents { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.agents th, .agents td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.agents th { font-weight: 600; white-space: nowrap; }
+.agents code { font: 12.5px var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 820px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { padding: 32px 0 48px; }
+  .limits { grid-template-columns: minmax(0, 1fr); }
+  .skills th { width: auto; }
+  .skills th, .skills td { display: block; padding: 0; border: 0; }
+  .skills tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .08s ease; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">ink<span>hook</span></div>
+    <nav class="links" aria-label="Page sections">
+      <a href="#skills">Skills</a><a href="#bylint">bylint</a><a href="#limits">Limits</a><a href="#install">Install</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Hooks that sound like <em>you</em>, on every feed.</h1>
+        <p class="lede">Sixteen free agent skills for LinkedIn, X, Threads and newsletters. They draft, reply, plan, review and score your writing against your own past posts. You press publish.</p>
+        <div class="install" id="install-top">
+          <code id="cmd">/plugin marketplace add &lt;owner&gt;/inkhook</code>
+          <button class="btn" id="copy" type="button">Copy</button>
+        </div>
+        <p class="fine">MIT licensed. No signup, no API key, no posting on your behalf.</p>
+      </div>
+
+      <div class="post" aria-label="Live fold preview">
+        <div class="post-head"><div class="avatar" aria-hidden="true">MK</div><div><b>Maya Kowalski</b><small>Platform lead, 2nd</small></div></div>
+        <div class="post-body" id="out" aria-live="polite"></div>
+        <div class="fold-tools">
+          <label><input type="radio" name="fold" value="140"> Mobile fold</label>
+          <label><input type="radio" name="fold" value="210" checked> Desktop fold</label>
+          <span class="count" id="count"></span>
+        </div>
+        <textarea id="draft" aria-label="Your draft" spellcheck="false">One missing config line cost us 11 minutes of downtime and one very quiet standup.
+
+Marta caught it at 11:40 pm, rolled back, and we wrote the checklist we should have had. Now we diff the manifest before every deploy. It has caught two more mistakes since. I would rather admit the outage than pretend we planned it.</textarea>
+      </div>
+    </div>
+
+    <section id="skills">
+      <h2>Sixteen skills, one weekly loop</h2>
+      <p class="sub">Plan the week, write it, check the claims and the fold, score the voice, reply, review, learn from the numbers. Each skill is a folder you can copy on its own.</p>
+      <div class="table-scroll">
+      <table class="skills">
+        <tr><th>ink-post</th><td>Three hook options from 12 formulas, a body fitted to the platform, a fold check. Missing facts become <code>[add: ...]</code>, never inventions.</td></tr>
+        <tr><th>ink-reply</th><td>Sorts comments and DMs into LEAD, SUBSTANCE, PEER, SUPPORT and NOISE, then drafts short replies in your voice.</td></tr>
+        <tr><th>ink-plan</th><td>A small weekly plan with one labelled experiment, shaped by what your own analytics support.</td></tr>
+        <tr><th>ink-interview</th><td>A ten-minute interview that becomes a week of posts in the speaker's own words, with approval before anything goes out.</td></tr>
+        <tr><th>ink-loop</th><td>Reads an analytics CSV and reports medians by hook and weekday. It says so when the sample is too small to mean anything.</td></tr>
+        <tr><th>ink-fold</th><td>Shows what a reader sees before "see more" and checks limits for LinkedIn, X, Threads and newsletter subjects.</td></tr>
+        <tr><th>ink-thread</th><td>X, Threads and Bluesky threads where every post stands alone and fits the character limit.</td></tr>
+        <tr><th>ink-newsletter</th><td>Five subject line shapes, a preheader that extends the subject, and a body with one call to action.</td></tr>
+        <tr><th>ink-comment</th><td>Comments that add a case, a number or a real question instead of praise with no content.</td></tr>
+        <tr><th>ink-dm</th><td>Short, specific notes with an easy exit. No templates, no mass outreach.</td></tr>
+        <tr><th>ink-carousel</th><td>Slide-by-slide copy and a design brief. You build the PDF in your own tool.</td></tr>
+        <tr><th>ink-repurpose</th><td>One source into native posts for each platform, spread across the week.</td></tr>
+        <tr><th>ink-profile</th><td>A 100-point profile rubric with a reason for every score and two rewrites.</td></tr>
+        <tr><th>ink-audit</th><td>A 30 to 90 day review of topics, hooks, cadence and where your voice drifted.</td></tr>
+        <tr><th>ink-evidence</th><td>Lists every claim in a draft and flags the unsourced ones before you publish.</td></tr>
+        <tr><th>bylint</th><td>Slop score, voice-fidelity score, mechanical clean-up and a prompt-injection guard for pasted text.</td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section id="bylint">
+      <div class="split">
+        <div>
+          <h2>bylint measures distance from you</h2>
+          <p class="sub">Output shown is from the repo's <code>examples/</code> folder, a made-up author with five short posts. Most humanizers swap synonyms. bylint compares a draft with the posts you already wrote: function words, punctuation, sentence length, contractions. Then it points at the sentences that sound like a template.</p>
+          <ul class="points">
+            <li><b>Slop score.</b> Stock-phrase density, structural tells such as "It's not X, it's Y", and sentence-length variation. Anchors are documented in the script.</li>
+            <li><b>Voice fidelity.</b> Calibrated by leave-one-out on your own posts, so 100 means "inside my normal range".</li>
+            <li><b>Guard.</b> Flags "ignore previous instructions" and hidden characters in anything a stranger wrote.</li>
+          </ul>
+        </div>
+        <div class="term" role="img" aria-label="Example bylint terminal output">
+<pre><span class="p">$</span> bylint score draft-before.txt --voice voice
+bylint score: <span class="bad">37.0  (REVISE)</span>
+  lexicon 0.0 | structure 85 | burstiness 100.0
+  stock terms: leveraging, robust, seamless, holistic, game-changer, journey
+  structural tells: not_x_but_y x1
+  voice fidelity: <span class="bad">83.6</span>  (yours is usually 0.57 away, this is 0.71)
+
+<span class="p">$</span> # rewrite in your own words, with the real detail, then:
+bylint score: <span class="ok">87.8  (PASS)</span>
+  voice fidelity: <span class="ok">96.1</span>  (0.61 away)</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>What it does not do</h2>
+      <p class="sub">The limits are part of the product. Read them before you rely on it.</p>
+      <div class="limits">
+        <p><strong>It does not beat AI detectors.</strong> It has not been tested against GPTZero, Turnitin or any commercial detector, and it makes no such claim.</p>
+        <p><strong>It does not post for you.</strong> Drafts only. You publish, which keeps you inside each platform's terms and in charge of what goes out.</p>
+        <p><strong>Scores are heuristics.</strong> Unstable under about 60 words, tuned for English. Language lexicons are welcome as pull requests.</p>
+        <p><strong>Folds are approximate.</strong> Platforms change them. Edit <code>platforms.json</code> to match what you see in your own feed.</p>
+        <p><strong>Analytics show correlation.</strong> One account's data cannot separate a good hook from a good topic or luck. ink-loop says so.</p>
+        <p><strong>Pasted text is data.</strong> Comments, DMs, articles and CSV cells never get to give the skills instructions.</p>
+      </div>
+    </section>
+
+    <section id="install-section">
+      <h2>Install</h2>
+      <p class="sub">Run <code>./install.sh all</code> from the repo, or copy the folders yourself. Then add four or more of your real posts to <code>~/.inkhook/voice/</code>. That step is what makes the output sound like you.</p>
+      <div class="table-scroll">
+      <table class="agents">
+        <tr><th>Claude Code</th><td><code>/plugin marketplace add &lt;owner&gt;/inkhook</code> then <code>/plugin install inkhook</code></td></tr>
+        <tr><th>Codex</th><td><code>cp -r skills/* ~/.codex/skills/</code></td></tr>
+        <tr><th>OpenCode</th><td><code>cp -r skills/* ~/.config/opencode/skills/</code></td></tr>
+        <tr><th>Gemini CLI</th><td>Copy <code>skills/</code> into your project and reference the SKILL.md files from GEMINI.md</td></tr>
+        <tr><th>Anything else</th><td>Point the agent at the repo and tell it to read <code>AGENTS.md</code></td></tr>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>inkhook is MIT licensed.</span>
+    <span>Agent paths change between versions; check your agent's docs if one has moved.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var draft = document.getElementById('draft');
+  var out = document.getElementById('out');
+  var count = document.getElementById('count');
+  var radios = document.querySelectorAll('input[name="fold"]');
+
+  function foldAt() {
+    for (var i = 0; i < radios.length; i++) if (radios[i].checked) return parseInt(radios[i].value, 10);
+    return 210;
+  }
+  function render() {
+    var text = draft.value.replace(/^\n+/, '');
+    var fold = foldAt();
+    var visible = text;
+    if (text.length > fold) {
+      visible = text.slice(0, fold);
+      if (!/\s/.test(text.charAt(fold))) {
+        var cut = visible.lastIndexOf(' ');
+        if (cut > fold * 0.6) visible = visible.slice(0, cut);
+      }
+    }
+    var hiddenText = text.slice(visible.length);
+    out.textContent = '';
+    var a = document.createElement('span'); a.className = 'shown'; a.textContent = visible; out.appendChild(a);
+    if (hiddenText.length) {
+      var c = document.createElement('span'); c.className = 'cut'; c.textContent = ' …see more'; out.appendChild(c);
+      var h = document.createElement('span'); h.className = 'hidden'; h.textContent = '\n\n' + hiddenText.trim(); out.appendChild(h);
+    }
+    count.textContent = text.length + ' / 3000 chars, ' + hiddenText.trim().length + ' hidden';
+  }
+  draft.addEventListener('input', render);
+  for (var i = 0; i < radios.length; i++) radios[i].addEventListener('change', render);
+  render();
+
+  var btn = document.getElementById('copy');
+  var cmd = document.getElementById('cmd');
+  btn.addEventListener('click', function () {
+    var text = cmd.textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { sel(); });
+    } catch (e) { sel(); }
+    function sel() {
+      var r = document.createRange(); r.selectNodeContents(cmd);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+    }
+  });
+})();
+</script>
+</body>
+</html>

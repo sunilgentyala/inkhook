@@ -1,0 +1,1 @@
+Nobody reads the docs. I know, I know. So I put the one command people need at the very top of the page and moved the rest below the fold. Support tickets dropped by a third. I wish I could say I planned it, but a customer pointed it out in a call and I just got out of the way.

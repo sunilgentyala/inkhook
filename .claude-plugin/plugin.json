@@ -1,0 +1,8 @@
+{
+  "name": "inkhook",
+  "version": "0.1.0",
+  "description": "Hook-first posts, replies, weekly plan and an honest voice editor for LinkedIn, X, Threads and newsletters.",
+  "license": "MIT",
+  "keywords": ["social-media", "linkedin", "x", "threads", "newsletter", "writing", "humanizer", "personal-branding"],
+  "skills": "./skills"
+}

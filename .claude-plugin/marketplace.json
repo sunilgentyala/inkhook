@@ -1,0 +1,13 @@
+{
+  "name": "inkhook",
+  "owner": { "name": "inkhook contributors" },
+  "plugins": [
+    {
+      "name": "inkhook",
+      "source": "./",
+      "description": "Sixteen skills for writing, replying, planning, reviewing and learning on LinkedIn, X, Threads and newsletters, with a voice-aware humanizer.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

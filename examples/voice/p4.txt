@@ -1,0 +1,1 @@
+My biggest mistake this year was waiting. I should've shipped the beta in March, not June. I kept polishing a feature that three customers asked for and fifty never touched. When we finally launched, the feedback took a week and rewrote the roadmap. Lesson learned, and I'm a bit embarrassed about it.

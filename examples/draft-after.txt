@@ -1,0 +1,3 @@
+I shipped the wrong build on Tuesday. Customers saw a blank page for 11 minutes, and I didn't catch it. Marta did. She rolled back at 11:40 pm and I wrote the checklist I should've had a year ago.
+
+We diff the manifest before every deploy now. It's caught two more mistakes since. I'd rather admit the outage than pretend I planned it.

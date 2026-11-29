@@ -1,0 +1,1 @@
+We cut our onboarding from nine steps to four. I didn't expect that to matter, but signups went up 12 percent in the first month. Nobody on the team liked deleting the welcome tour. I still think it was a nice tour. It just wasn't helping anyone, and I'd rather ship what works.

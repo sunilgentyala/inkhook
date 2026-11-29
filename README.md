@@ -9,7 +9,7 @@ MIT. No signup. No API key. No posting on your behalf. Works with Claude Code, C
 ## Install
 
 ```
-/plugin marketplace add <owner>/inkhook
+/plugin marketplace add sunilgentyala/inkhook
 /plugin install inkhook
 ```
 

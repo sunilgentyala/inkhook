@@ -21,5 +21,8 @@
   ],
   "skills": "./skills",
   "commands": "./commands",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "inkhook",
+  "supportUrl": "https://github.com/sunilgentyala/inkhook/issues",
+  "documentationUrl": "https://github.com/sunilgentyala/inkhook#readme"
 }

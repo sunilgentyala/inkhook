@@ -6,21 +6,21 @@
   <a href="https://github.com/sunilgentyala/inkhook/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sunilgentyala/inkhook/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2438E8"></a>
   <a href="https://github.com/sunilgentyala/inkhook/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sunilgentyala/inkhook?color=2438E8"></a>
-  <img alt="Skills: 16" src="https://img.shields.io/badge/skills-16-2438E8">
+  <img alt="Skills: 17" src="https://img.shields.io/badge/skills-17-2438E8">
   <img alt="Python: stdlib only" src="https://img.shields.io/badge/python-stdlib%20only-2438E8">
 </p>
 
 <p align="center">
   <a href="https://sunilgentyala.com/inkhook/"><b>Website</b></a> &nbsp;|&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;|&nbsp;
-  <a href="#the-sixteen-skills"><b>Skills</b></a> &nbsp;|&nbsp;
+  <a href="#the-seventeen-skills"><b>Skills</b></a> &nbsp;|&nbsp;
   <a href="#bylint-your-voice-as-a-number"><b>bylint</b></a> &nbsp;|&nbsp;
   <a href="ROADMAP.md"><b>Roadmap</b></a>
 </p>
 
 ---
 
-**inkhook** is sixteen free, open-source agent skills for LinkedIn, X, Threads and newsletters. They draft posts, threads and issues, triage replies, plan your week, review your profile, check your claims before you publish, and score every draft against **your own past posts** so the result sounds like you.
+**inkhook** is seventeen free, open-source agent skills for LinkedIn, X, Threads and newsletters. They draft posts, threads and issues, triage replies, plan your week, review your profile, check your claims before you publish, and score every draft against **your own past posts** so the result sounds like you.
 
 It writes. **You publish.** No signup, no API key, no posting on your behalf. Works with Claude Code, claude.ai, Codex, Gemini CLI, OpenCode and anything that can read files and run Python.
 
@@ -55,7 +55,7 @@ It writes. **You publish.** No signup, no API key, no posting on your behalf. Wo
 claude.ai takes one skill per zip. Download them from the [latest release](https://github.com/sunilgentyala/inkhook/releases/latest), or build them yourself:
 
 ```
-python scripts/package.py      # writes dist/<skill>.zip for all 16 skills
+python scripts/package.py      # writes dist/<skill>.zip for all 17 skills
 ```
 
 Upload each under **Settings, Capabilities, Skills**. Start with `ink-post.zip`, `bylint.zip` and `ink-fold.zip`.
@@ -92,7 +92,7 @@ flowchart LR
     G --> A
 ```
 
-## The sixteen skills
+## The seventeen skills
 
 **Write**
 
@@ -118,6 +118,7 @@ flowchart LR
 | Skill | What it does |
 |---|---|
 | `ink-plan` | A small weekly plan with one labelled experiment, shaped by what your analytics support |
+| `ink-promote` | A day by day calendar that gives each of your repos or projects one honest post, with a daily routine and a weekly metrics check |
 | `ink-loop` | Reads an analytics CSV, reports medians by hook and weekday, refuses to overclaim on small samples |
 | `ink-audit` | 30 to 90 day review of topics, hooks, cadence and where your voice drifted |
 | `ink-profile` | 100-point profile rubric with a reason for every score and two rewrites |
@@ -170,7 +171,7 @@ Read the first block carefully: the template draft still scores 83.6 on voice fi
 ## Repo layout
 
 ```
-skills/           16 skills, each a folder with SKILL.md (plus scripts, references)
+skills/           17 skills, each a folder with SKILL.md (plus scripts, references)
 commands/         /inkhook:setup and /inkhook:week for Claude Code
 .claude-plugin/   plugin and marketplace manifests
 scripts/          package.py builds claude.ai skill zips

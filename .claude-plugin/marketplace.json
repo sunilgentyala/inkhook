@@ -6,8 +6,8 @@
     {
       "name": "inkhook",
       "source": "./",
-      "description": "Sixteen skills for writing, replying, planning, reviewing and learning on LinkedIn, X, Threads and newsletters, with a voice-aware humanizer.",
-      "version": "0.2.2",
+      "description": "Seventeen skills for writing, replying, planning, reviewing and learning on LinkedIn, X, Threads and newsletters, with a voice-aware humanizer.",
+      "version": "0.3.0",
       "category": "productivity"
     }
   ]

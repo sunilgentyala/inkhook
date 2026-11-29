@@ -106,7 +106,7 @@ SETUP_NEW = ("Use the bylint skill to review one of their own posts against the 
 
 README = """# inkhook lite
 
-The Markdown-only edition of [inkhook](https://github.com/sunilgentyala/inkhook): sixteen skills for writing, replying, planning and reviewing posts and newsletters on LinkedIn, X and Threads, in your own voice.
+The Markdown-only edition of [inkhook](https://github.com/sunilgentyala/inkhook): seventeen skills for writing, replying, planning and reviewing posts and newsletters on LinkedIn, X and Threads, in your own voice.
 
 It writes drafts only. It never posts, sends or schedules anything, and it needs no accounts or keys.
 
@@ -166,7 +166,7 @@ def main():
 
     with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
         m = json.load(f)
-    m["description"] = ("Sixteen skills for writing, replying, planning and reviewing on LinkedIn, X, Threads and newsletters, "
+    m["description"] = ("Seventeen skills for writing, replying, planning and reviewing on LinkedIn, X, Threads and newsletters, "
                         "in your own voice. Drafts only: it never posts, sends or schedules anything.")
     m["homepage"] = "https://sunilgentyala.com/inkhook/"
     m["icon"] = "./.claude-plugin/icon.png"

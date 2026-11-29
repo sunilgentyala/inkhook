@@ -234,7 +234,7 @@ class RegressionTests(unittest.TestCase):
     def test_site_description_matches_skill_count(self):
         n = len(os.listdir(os.path.join(ROOT, "skills")))
         with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as fh:
-            self.assertIn("Sixteen" if n == 16 else str(n), fh.read())
+            self.assertIn("Seventeen" if n == 17 else str(n), fh.read())
 
 
 class LiteTests(unittest.TestCase):

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- New skill `ink-promote`: turns a list of your own repos or projects into a day by day promotion calendar, one honest post per weekday, a daily routine and a weekly metrics check. It never asks for stars or follows and does not post for you.
+- Skill count is now seventeen.
+
 ## 0.2.2
 - Added `lite/`, a Markdown-only edition for directories that accept no scripts, built by `scripts/build_lite.py`.
 - Added PRIVACY.md and linked it from the lite manifest.

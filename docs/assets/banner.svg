@@ -5,7 +5,7 @@
   <rect x="0" y="0" width="1200" height="300" fill="none" stroke="#22314A" stroke-width="2"/>
   <text x="64" y="128" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#E8EEF8" letter-spacing="-2">ink<tspan fill="#8EA2FF">hook</tspan></text>
   <text x="66" y="182" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="30" fill="#9AA8BF">Hooks that sound like you, on every feed.</text>
-  <text x="66" y="232" font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="20" fill="#7F8DA6">16 skills  |  LinkedIn, X, Threads, newsletters  |  MIT</text>
+  <text x="66" y="232" font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="20" fill="#7F8DA6">17 skills  |  LinkedIn, X, Threads, newsletters  |  MIT</text>
   <g transform="translate(700 56)">
     <rect width="440" height="188" rx="14" fill="#111B2C" stroke="#22314A" stroke-width="2"/>
     <circle cx="36" cy="38" r="16" fill="#8EA2FF"/>
